@@ -1,0 +1,411 @@
+/* --- app/HomePage.module.css --- */
+
+:root {
+  --bg-dark: #0f1419;
+  --bg-card: #1a1f2e;
+  --bg-input: #252b3b;
+  --text-primary: #e5e7eb;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --border: #2d3748;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+}
+
+.main {
+  min-height: 100vh;
+  padding: 1.5rem;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+@media (min-width: 768px) {
+  .main { padding: 2.5rem; }
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+}
+
+@media (min-width: 640px) {
+  .title { font-size: 2rem; }
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.statusLoading {
+  color: var(--warning);
+}
+
+.statusOnline {
+  color: var(--success);
+}
+
+.statusOffline {
+  color: var(--danger);
+}
+
+.iconPulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.errorBox {
+  background: var(--bg-card);
+  border: 1px solid var(--danger);
+  color: var(--text-primary);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+}
+
+.errorBox strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--danger);
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.radarContainer {
+  background: var(--bg-card);
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  height: 450px;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .radarContainer { height: 550px; }
+}
+
+@media (min-width: 1024px) {
+  .radarContainer { height: 650px; }
+}
+
+.radarTitle {
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+}
+
+.controlsColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.alarmBox {
+  padding: 1.5rem;
+  text-align: center;
+  border-radius: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+
+.alarmActive {
+  background: var(--danger);
+  border-color: var(--danger);
+  animation: pulseAlarm 1.5s ease-in-out infinite;
+}
+
+.alarmSilenced {
+  background: var(--warning);
+  border-color: var(--warning);
+}
+
+.alarmInactive {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+@keyframes pulseAlarm {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+.buttonSilence {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--warning);
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #000;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.buttonSilence:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.buttonSilence:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cardLdr {
+  background: var(--bg-card);
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.cardLdrTitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.cardLdrValue {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.controlPanel {
+  background: var(--bg-card);
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.panelTitle {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 20, 25, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  z-index: 10;
+}
+
+.overlay p {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.buttonMode {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background: var(--accent);
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.buttonMode:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.buttonMode:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.manualControlsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.manualControlsTitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.controlLabel {
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.buttonGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.buttonSmall {
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.buttonSmall:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.buttonSmall:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.buttonRed {
+  background: var(--danger);
+  color: #fff;
+}
+
+.buttonGray {
+  background: #4b5563;
+  color: #fff;
+}
+
+.buttonYellow {
+  background: var(--warning);
+  color: #000;
+}
+
+.lcdControlBox {
+  background: var(--bg-card);
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+}
+
+.inputLcd {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  padding: 0.625rem;
+  color: var(--text-primary);
+  width: 100%;
+  font-size: 0.875rem;
+}
+
+.inputLcd:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.inputLcd:disabled {
+  opacity: 0.5;
+}
+
+.buttonGroupLcd {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.buttonSend, .buttonAuto {
+  flex: 1;
+  padding: 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.buttonSend {
+  background: var(--accent);
+  color: #fff;
+}
+
+.buttonAuto {
+  background: #4b5563;
+  color: #fff;
+}
+
+.buttonSend:hover:not(:disabled),
+.buttonAuto:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.buttonSend:disabled,
+.buttonAuto:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 639px) {
+  .alarmBox {
+    font-size: 1.125rem;
+    padding: 1.25rem;
+  }
+  
+  .cardLdrValue {
+    font-size: 1.75rem;
+  }
+  
+  .buttonGroupLcd {
+    flex-direction: column;
+  }
+}
